@@ -67,14 +67,39 @@ Candidates: flat semi-NMF under the output metric, ridge 0.3, seed 42.
 | Active concepts (full run) | 11 | 14 |
 | Minor concepts (under 1.5 points) | 5 | 10 |
 
-- [ ] Review `pathologist.html` for both K in a browser. It hasn't been looked at yet.
-- [ ] Choose K. K = 24 is the current recommendation, but it needs the review above.
-- [ ] Decide whether the "Minor concepts" section stays during blind naming. It reveals that those
-      concepts matter less, though not for which grade.
-- [ ] Decide whether the page needs a name and comment field with CSV export, as `tree.html` has.
-- [ ] Have the pathologist name the concepts blind, with numbers hidden. Provisional names from
-      other dictionaries must not reach them.
+- [x] Review `pathologist.html` for both K in a browser.
+- [x] Choose K: K = 16. Only 5 of its concepts have no grade direction.
+- [x] Drop the "Minor concepts" section for blind naming. `blind_naming_page.py` shows concepts in
+      id order, with the effects hidden until the reveal.
+- [x] Add name, expected grade and comment fields with copy-out export (`naming_k16.html`,
+      `naming_k24.html` in the explainability folder).
+- [x] Have the pathologist name the K = 16 concepts blind. Answers are in
+      `explainability/naming_k16_answers.csv`; all 16 were done before the reveal.
 - [ ] Check the chosen K's concepts on other seeds. Galleries exist for seed 42 only.
+
+### K = 16 naming results (preliminary)
+
+One pathologist, top 8 tiles per concept, effects on `test_preliminary`. Expected grade is their
+blind answer; the model's grades are those it pushes by at least 1.5 points (the page's cut).
+
+| Group | Concepts |
+|---|---|
+| Agree (7) | 2 oedema, haemorrhage → 0; 8 minimal chronic → 0; 6 chronic, fibrosis → 1; 12 moderate chronic, eosinophils, crypt distortion, Paneth cells → 2; 14 active, crypt distortion → 3; 4 ulceration → 4; 3 artefacts → no effect |
+| Close (4) | 1 cryptitis (expected 2, model 3); 9 chronic, no activity (expected 1, model 2); 11 ulceration (expected 4, +1.4 on 4); 0 muscle, lymphoid (expected none, +1.51 on 3) |
+| Model ignores (4) | 7 crypt abscesses (expected 3); 13 chronic, no activity (1); 15 inflamed stroma (2); 10 mixed (3) |
+| Disagree (1) | 5 mixed (expected 1, model against 1) |
+
+- Is the model reasonable: mostly. 11 of 16 agree or are close; artefacts have no effect and
+  nothing the model clearly uses was called irrelevant.
+- Grade description: NHI 1/2 seems separated by the amount of chronic damage (9, 12) rather than
+  by neutrophils, the Nancy criterion. NHI 3 rests on cryptitis and architecture, not abscesses.
+- Lymphoid tissue was flagged as not fitting in concepts 0, 1, 5 and 7.
+
+- [ ] Check the chronicity proxy: do concepts 9 and 12 push to NHI 2 on slides without neutrophils?
+      Ask the pathologist to judge a few NHI 2-pushed slides at full resolution.
+- [ ] Look past the top 8 tiles of concept 7 to see why it isn't enriched on NHI 3 (presence ~1.0
+      on every grade).
+- [ ] Write a YouTrack knowledge base page once the two checks above are done.
 
 ## Concept masks in xOpat
 
@@ -118,7 +143,8 @@ Everything so far was chosen on `test_preliminary`. `test_final` only reports an
 
 ## Open questions
 
-- [ ] No K gives NHI 2 its own concept. Decide whether to accept this or look further.
+- [x] No K gives NHI 2 its own concept. Resolved: K = 16 concept 12 points to NHI 2 (+4.5) and the
+      pathologist expected NHI 2 for it blind.
 - [ ] A shared factor still moves all codes together (PC1 .48 at K = 16, .74 at K = 24). Share
       ranking handles it in the gallery, but it needs a sentence in the method description.
 - [ ] Decide how to present NHI 4 effects, which stay small (at most 2.1 points) because those
